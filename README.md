@@ -78,7 +78,9 @@ nix flake check --all-systems
 ```
 
 The TypeScript packages under `packages/` form one pnpm workspace with Vite+ at the root.
-`pnpm check` runs `vp check`: oxfmt, oxlint and the tsrs type check.
+`pnpm check` runs `vp check`: oxfmt, oxlint and the tsrs type check. The workspace's lint extends
+`@schnau/oxlint` from `packages/oxlint`, so the same check runs that package's rules against their
+fixtures.
 
 ```sh
 nix develop -c pnpm install

@@ -1,0 +1,55 @@
+{
+  "name": "@schnau/oxlint",
+  "version": "0.1.0",
+  "description": "Shared oxlint preset for Vite+: the lint baseline, anti-slop, and rules for our TypeScript conventions",
+  "license": "MIT",
+  "repository": "https://github.com/HaukeSchnau/nix-infra-modules/tree/main/packages/oxlint",
+  "files": [
+    "dist",
+    "src/anti-slop/**/LICENSE",
+    "T3CODE-LICENSE"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./*": {
+        "types": "./dist/*.d.ts",
+        "default": "./dist/*.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsrs -p tsconfig.build.json && tsrs -p tsconfig.anti-slop.json",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@oxlint/plugins": "1.94.0"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "^0.73.4",
+    "@schnau/tsconfig": "workspace:*",
+    "@types/node": "^24.0.0",
+    "tsrs": "7.1.0-beta.tsrs4",
+    "vite-plus": "^1.8.0"
+  },
+  "peerDependencies": {
+    "@effect/tsgo": "^0.73.4",
+    "vite-plus": "^1.8.0"
+  },
+  "peerDependenciesMeta": {
+    "@effect/tsgo": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  }
+}

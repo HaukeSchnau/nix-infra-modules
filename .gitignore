@@ -6,3 +6,4 @@ result-*
 .env.*
 !.env.example
 node_modules/
+packages/oxlint/dist/
