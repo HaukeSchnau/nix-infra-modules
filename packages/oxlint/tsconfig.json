@@ -1,0 +1,7 @@
+{
+  "extends": "@schnau/tsconfig",
+  "compilerOptions": { "types": ["node"] },
+  "include": ["src"],
+  // Built by tsconfig.anti-slop.json with upstream's settings.
+  "exclude": ["src/anti-slop"]
+}

@@ -1,0 +1,17 @@
+{
+  // Upstream's compiler settings (tsconfig.json of dmmulroy/anti-slop at 13909c9). The vendored code
+  // doesn't follow our stricter base, such as `noUncheckedIndexedAccess`.
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "src/anti-slop",
+    "outDir": "dist/anti-slop"
+  },
+  "include": ["src/anti-slop"]
+}

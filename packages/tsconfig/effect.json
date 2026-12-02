@@ -1,7 +1,14 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    // Effect's language service. oxlint's effecttsgo rules report its diagnostics.
-    "plugins": [{ "name": "@effect/language-service", "diagnostics": false }]
+    // Effect's language service. oxlint's effecttsgo rules report its diagnostics, and
+    // `namespaceImportPackages` feeds `effecttsgo/prefer-namespace-import`.
+    "plugins": [
+      {
+        "name": "@effect/language-service",
+        "diagnostics": false,
+        "namespaceImportPackages": ["effect"]
+      }
+    ]
   }
 }

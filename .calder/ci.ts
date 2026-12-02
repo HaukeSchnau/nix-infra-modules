@@ -9,8 +9,8 @@ const gate = Vp.tasks({ shell, setup: install });
 const standard = Project.standard({ flake, checks: gate });
 
 /**
- * A commit that raises `@schnau/tsconfig`'s version stages it on npm. npm accepts tokenless publishing
- * only from GitHub, GitLab.com and CircleCI, so a maintainer approves each staged release with 2FA.
+ * A commit that raises a package's version stages it on npm. npm accepts tokenless publishing only
+ * from GitHub, GitLab.com and CircleCI, so a maintainer approves each staged release with 2FA.
  */
 const tsconfig = Npm.publish({
   shell: flake.devShells.release,
@@ -21,4 +21,14 @@ const tsconfig = Npm.publish({
   after: gate,
 });
 
-export default Calder.project({ rules: [...standard.rules, On.push("main", [tsconfig])] });
+// `pnpm pack` runs the package's `prepack`, which builds the JavaScript that npm installs run.
+const oxlint = Npm.publish({
+  shell: flake.devShells.release,
+  setup: install,
+  token: "npm",
+  dir: "packages/oxlint",
+  name: "publish-oxlint",
+  after: gate,
+});
+
+export default Calder.project({ rules: [...standard.rules, On.push("main", [tsconfig, oxlint])] });

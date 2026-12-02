@@ -1,0 +1,11 @@
+{
+  "extends": "@schnau/tsconfig",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM"],
+    "jsx": "react-jsx",
+    // Fixtures import packages nobody installs. Without resolving them, `declare module "*"` in
+    // modules.d.ts types every import as `any`, so no fixture needs a declaration for its imports.
+    "noResolve": true
+  },
+  "include": ["**/*.ts", "**/*.tsx"]
+}
